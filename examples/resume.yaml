@@ -1,0 +1,56 @@
+# Example resume. Copy it and change to your data.
+name: Jane Doe
+title: Backend Developer
+location: Berlin, Germany
+email: jane.doe@example.com
+website: https://example.com
+links:
+  - label: GitHub
+    url: https://github.com/janedoe
+  - label: LinkedIn
+    url: https://linkedin.com/in/janedoe
+
+summary: >
+  Backend developer with a love for simple tools. I build APIs and small
+  services in Python, write tests and try to keep things boring in a good way.
+
+experience:
+  - role: Backend Developer
+    company: Acme Corp
+    location: Berlin
+    start: 2023-03
+    end: present
+    highlights:
+      - Built a REST API for the order system used by 3 internal teams
+      - Moved slow reports to a background queue, page load went from 12s to 1s
+      - Set up CI with tests and linters for 5 repos
+  - role: Junior Developer
+    company: Small Studio
+    start: 2021-09
+    end: 2023-02
+    highlights:
+      - Made Telegram bots and admin panels for small business clients
+      - Wrote scripts to import data from Excel files
+
+education:
+  - school: Technical University
+    degree: BSc in Computer Science
+    start: 2017
+    end: 2021
+
+skills:
+  - group: Languages
+    items: [Python, SQL, JavaScript]
+  - group: Tools
+    items: [FastAPI, PostgreSQL, Docker, Git, Linux]
+
+projects:
+  - name: tiny-queue
+    url: https://github.com/janedoe/tiny-queue
+    description: Small job queue on top of SQLite, no extra servers needed.
+
+languages:
+  - name: English
+    level: C1
+  - name: German
+    level: B1
