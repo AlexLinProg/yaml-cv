@@ -1,13 +1,17 @@
 import argparse
 import sys
+from pathlib import Path
 
 from . import __version__
 from .loader import ResumeError, load_resume
+from .render import render_html
 
 
 def cmd_build(args):
     data = load_resume(args.file)
-    print(f"loaded resume of {data.get('name')}")
+    out = Path(args.output) if args.output else Path(args.file).with_suffix(".html")
+    out.write_text(render_html(data), encoding="utf-8")
+    print(f"saved {out}")
     return 0
 
 
@@ -18,6 +22,7 @@ def main(argv=None):
 
     build = sub.add_parser("build", help="build HTML from a YAML file")
     build.add_argument("file", help="path to resume.yaml")
+    build.add_argument("-o", "--output", help="where to save HTML (default: next to the YAML)")
     build.set_defaults(func=cmd_build)
 
     args = parser.parse_args(argv)

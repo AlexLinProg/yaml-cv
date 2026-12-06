@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="{{ lang or 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ name }}{% if title %} - {{ title }}{% endif %}</title>
+</head>
+<body>
+<main class="resume">
+  <header class="header">
+    <h1 class="name">{{ name }}</h1>
+    {% if title %}<p class="title">{{ title }}</p>{% endif %}
+    <ul class="contacts">
+      {% if location %}<li>{{ location }}</li>{% endif %}
+      {% if email %}<li><a href="mailto:{{ email }}">{{ email }}</a></li>{% endif %}
+      {% if website %}<li><a href="{{ website }}">{{ website }}</a></li>{% endif %}
+    </ul>
+  </header>
+
+  {% if summary %}
+  <section class="section summary">
+    <h2>Summary</h2>
+    <p>{{ summary }}</p>
+  </section>
+  {% endif %}
+
+  {% if experience %}
+  <section class="section experience">
+    <h2>Experience</h2>
+    {% for job in experience %}
+    <article class="item">
+      <div class="item-head">
+        <h3>{{ job.role }} <span class="at">at {{ job.company }}</span></h3>
+        <span class="dates">{{ job.start }}{% if job.end %} - {{ job.end }}{% endif %}</span>
+      </div>
+      {% if job.highlights %}
+      <ul>
+        {% for line in job.highlights %}<li>{{ line }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+</main>
+</body>
+</html>
