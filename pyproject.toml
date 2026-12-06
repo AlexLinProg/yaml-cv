@@ -20,4 +20,4 @@ yamlcv = "yamlcv.cli:main"
 include = ["yamlcv*"]
 
 [tool.setuptools.package-data]
-yamlcv = ["templates/*.html"]
+yamlcv = ["templates/*.html", "themes/*/*"]
