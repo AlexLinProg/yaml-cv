@@ -1,7 +1,8 @@
 import argparse
+import sys
 
 from . import __version__
-from .loader import load_resume
+from .loader import ResumeError, load_resume
 
 
 def cmd_build(args):
@@ -23,4 +24,8 @@ def main(argv=None):
     if not args.command:
         parser.print_help()
         return 0
-    return args.func(args)
+    try:
+        return args.func(args)
+    except ResumeError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
