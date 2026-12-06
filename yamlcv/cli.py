@@ -1,11 +1,26 @@
 import argparse
 
 from . import __version__
+from .loader import load_resume
+
+
+def cmd_build(args):
+    data = load_resume(args.file)
+    print(f"loaded resume of {data.get('name')}")
+    return 0
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="yamlcv", description="Build a resume from a YAML file")
     parser.add_argument("--version", action="version", version=f"yamlcv {__version__}")
-    parser.parse_args(argv)
-    parser.print_help()
-    return 0
+    sub = parser.add_subparsers(dest="command")
+
+    build = sub.add_parser("build", help="build HTML from a YAML file")
+    build.add_argument("file", help="path to resume.yaml")
+    build.set_defaults(func=cmd_build)
+
+    args = parser.parse_args(argv)
+    if not args.command:
+        parser.print_help()
+        return 0
+    return args.func(args)
