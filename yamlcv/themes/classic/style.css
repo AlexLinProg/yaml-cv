@@ -55,3 +55,13 @@ a:hover { text-decoration: underline; }
   .resume { margin: 0; padding: 24px 20px; box-shadow: none; }
   .item-head { flex-direction: column; gap: 0; }
 }
+
+@page { size: A4; margin: 14mm 16mm; }
+
+@media print {
+  body { background: none; font-size: 11pt; }
+  .resume { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+  a { color: inherit; }
+  .item { break-inside: avoid; }
+  .section h2 { break-after: avoid; }
+}
