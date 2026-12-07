@@ -17,6 +17,9 @@
       {% if location %}<li>{{ location }}</li>{% endif %}
       {% if email %}<li><a href="mailto:{{ email }}">{{ email }}</a></li>{% endif %}
       {% if website %}<li><a href="{{ website }}">{{ website }}</a></li>{% endif %}
+      {% for link in links %}
+      <li><a href="{{ link.url }}">{{ link.label or link.url }}</a></li>
+      {% endfor %}
     </ul>
   </header>
 
@@ -34,7 +37,7 @@
     <article class="item">
       <div class="item-head">
         <h3>{{ job.role }} <span class="at">at {{ job.company }}</span></h3>
-        <span class="dates">{{ job.start }}{% if job.end %} - {{ job.end }}{% endif %}</span>
+        <span class="dates">{{ job.start }}{% if job.end %} - {{ job.end }}{% endif %}{% if job.location %}, {{ job.location }}{% endif %}</span>
       </div>
       {% if job.highlights %}
       <ul>
