@@ -71,6 +71,28 @@
     </dl>
   </section>
   {% endif %}
+  {% if projects %}
+  <section class="section projects">
+    <h2>Projects</h2>
+    {% for project in projects %}
+    <article class="item">
+      <h3>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h3>
+      {% if project.description %}<p class="note">{{ project.description }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if languages %}
+  <section class="section languages">
+    <h2>Languages</h2>
+    <ul class="inline-list">
+      {% for language in languages %}
+      <li>{{ language.name }}{% if language.level %} <span class="muted">({{ language.level }})</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 </main>
 </body>
 </html>
