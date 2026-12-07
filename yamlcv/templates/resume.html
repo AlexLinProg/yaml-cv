@@ -45,6 +45,32 @@
     {% endfor %}
   </section>
   {% endif %}
+  {% if education %}
+  <section class="section education">
+    <h2>Education</h2>
+    {% for edu in education %}
+    <article class="item">
+      <div class="item-head">
+        <h3>{{ edu.degree or edu.school }}{% if edu.degree %} <span class="at">{{ edu.school }}</span>{% endif %}</h3>
+        <span class="dates">{{ edu.start }}{% if edu.end %} - {{ edu.end }}{% endif %}</span>
+      </div>
+      {% if edu.note %}<p class="note">{{ edu.note }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if skills %}
+  <section class="section skills">
+    <h2>Skills</h2>
+    <dl class="skill-list">
+      {% for skill in skills %}
+      <dt>{{ skill.group }}</dt>
+      <dd>{{ skill["items"] if skill["items"] is string else skill["items"] | join(", ") }}</dd>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
 </main>
 </body>
 </html>

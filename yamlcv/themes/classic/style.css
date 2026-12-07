@@ -50,6 +50,11 @@ a:hover { text-decoration: underline; }
 .dates { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .item ul { margin: 6px 0 0; padding-left: 20px; }
 .item li { margin: 2px 0; }
+.note { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+.skill-list { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+.skill-list dt { font-weight: 600; }
+.skill-list dd { margin: 0; }
 
 @media (max-width: 640px) {
   .resume { margin: 0; padding: 24px 20px; box-shadow: none; }
