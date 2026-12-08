@@ -1,0 +1,86 @@
+/* modern: dark header band, skills and education in a side column */
+:root {
+  --text: #1d2330;
+  --muted: #6b7280;
+  --accent: #0f766e;
+  --band: #1e293b;
+  --side: #f4f6f8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #e5e7eb;
+  color: var(--text);
+  font: 15px/1.55 "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.resume {
+  max-width: 900px;
+  margin: 32px auto;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.header { background: var(--band); color: #fff; padding: 36px 44px 28px; }
+.name { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.01em; }
+.title { margin: 4px 0 14px; color: #5eead4; font-size: 17px; }
+.contacts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: #cbd5e1; }
+.contacts a { color: #e2e8f0; }
+
+.columns { display: grid; grid-template-columns: 1fr 260px; }
+.main { padding: 28px 36px 32px 44px; }
+.side { padding: 28px 28px 32px; background: var(--side); }
+
+.section { margin-bottom: 24px; }
+.section h2 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.item { margin-bottom: 16px; }
+.item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.item h3 { margin: 0; font-size: 16px; }
+.item .at { display: block; font-weight: 500; color: var(--muted); font-size: 14px; }
+.dates { color: var(--muted); font-size: 13px; }
+.item ul { margin: 6px 0 0; padding-left: 18px; }
+.item li { margin: 3px 0; }
+.note { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.muted { color: var(--muted); }
+
+.side .item-head { display: block; }
+.side .item h3 { font-size: 15px; }
+
+.skill-list { margin: 0; }
+.skill-list dt { font-weight: 600; font-size: 14px; }
+.skill-list dd { margin: 0 0 10px; font-size: 14px; }
+
+.inline-list { list-style: none; margin: 0; padding: 0; }
+.inline-list li { margin: 2px 0; }
+
+@media (max-width: 700px) {
+  .resume { margin: 0; box-shadow: none; }
+  .columns { grid-template-columns: 1fr; }
+  .header, .main, .side { padding-left: 20px; padding-right: 20px; }
+}
+
+@page { size: A4; margin: 0; }
+
+@media print {
+  body { background: none; font-size: 10.5pt; }
+  .resume { max-width: none; margin: 0; box-shadow: none; }
+  /* keep colors of the band and side column in PDF */
+  .header, .side { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .columns { min-height: calc(297mm - 120px); }
+  .item { break-inside: avoid; }
+  .section h2 { break-after: avoid; }
+}

@@ -8,7 +8,7 @@
 {{ css | safe }}
 </style>
 </head>
-<body>
+<body class="theme-{{ theme }}">
 <main class="resume">
   <header class="header">
     <h1 class="name">{{ name }}</h1>
@@ -23,79 +23,87 @@
     </ul>
   </header>
 
-  {% if summary %}
-  <section class="section summary">
-    <h2>Summary</h2>
-    <p>{{ summary }}</p>
-  </section>
-  {% endif %}
-
-  {% if experience %}
-  <section class="section experience">
-    <h2>Experience</h2>
-    {% for job in experience %}
-    <article class="item">
-      <div class="item-head">
-        <h3>{{ job.role }} <span class="at">at {{ job.company }}</span></h3>
-        <span class="dates">{{ job.start }}{% if job.end %} - {{ job.end }}{% endif %}{% if job.location %}, {{ job.location }}{% endif %}</span>
-      </div>
-      {% if job.highlights %}
-      <ul>
-        {% for line in job.highlights %}<li>{{ line }}</li>{% endfor %}
-      </ul>
+  <div class="columns">
+    <div class="main">
+      {% if summary %}
+      <section class="section summary">
+        <h2>Summary</h2>
+        <p>{{ summary }}</p>
+      </section>
       {% endif %}
-    </article>
-    {% endfor %}
-  </section>
-  {% endif %}
-  {% if education %}
-  <section class="section education">
-    <h2>Education</h2>
-    {% for edu in education %}
-    <article class="item">
-      <div class="item-head">
-        <h3>{{ edu.degree or edu.school }}{% if edu.degree %} <span class="at">{{ edu.school }}</span>{% endif %}</h3>
-        <span class="dates">{{ edu.start }}{% if edu.end %} - {{ edu.end }}{% endif %}</span>
-      </div>
-      {% if edu.note %}<p class="note">{{ edu.note }}</p>{% endif %}
-    </article>
-    {% endfor %}
-  </section>
-  {% endif %}
 
-  {% if skills %}
-  <section class="section skills">
-    <h2>Skills</h2>
-    <dl class="skill-list">
-      {% for skill in skills %}
-      <dt>{{ skill.group }}</dt>
-      <dd>{{ skill["items"] if skill["items"] is string else skill["items"] | join(", ") }}</dd>
-      {% endfor %}
-    </dl>
-  </section>
-  {% endif %}
-  {% if projects %}
-  <section class="section projects">
-    <h2>Projects</h2>
-    {% for project in projects %}
-    <article class="item">
-      <h3>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h3>
-      {% if project.description %}<p class="note">{{ project.description }}</p>{% endif %}
-    </article>
-    {% endfor %}
-  </section>
-  {% endif %}
+      {% if experience %}
+      <section class="section experience">
+        <h2>Experience</h2>
+        {% for job in experience %}
+        <article class="item">
+          <div class="item-head">
+            <h3>{{ job.role }} <span class="at">at {{ job.company }}</span></h3>
+            <span class="dates">{{ job.start }}{% if job.end %} - {{ job.end }}{% endif %}{% if job.location %}, {{ job.location }}{% endif %}</span>
+          </div>
+          {% if job.highlights %}
+          <ul>
+            {% for line in job.highlights %}<li>{{ line }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
 
-  {% if languages %}
-  <section class="section languages">
-    <h2>Languages</h2>
-    <ul class="inline-list">
-      {% for language in languages %}
-      <li>{{ language.name }}{% if language.level %} <span class="muted">({{ language.level }})</span>{% endif %}</li>
-      {% endfor %}
-    </ul>
-  </section>
-  {% endif %}
+      {% if projects %}
+      <section class="section projects">
+        <h2>Projects</h2>
+        {% for project in projects %}
+        <article class="item">
+          <h3>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h3>
+          {% if project.description %}<p class="note">{{ project.description }}</p>{% endif %}
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+    </div>
+
+    <aside class="side">
+      {% if skills %}
+      <section class="section skills">
+        <h2>Skills</h2>
+        <dl class="skill-list">
+          {% for skill in skills %}
+          <dt>{{ skill.group }}</dt>
+          <dd>{{ skill["items"] if skill["items"] is string else skill["items"] | join(", ") }}</dd>
+          {% endfor %}
+        </dl>
+      </section>
+      {% endif %}
+
+      {% if education %}
+      <section class="section education">
+        <h2>Education</h2>
+        {% for edu in education %}
+        <article class="item">
+          <div class="item-head">
+            <h3>{{ edu.degree or edu.school }}{% if edu.degree %} <span class="at">{{ edu.school }}</span>{% endif %}</h3>
+            <span class="dates">{{ edu.start }}{% if edu.end %} - {{ edu.end }}{% endif %}</span>
+          </div>
+          {% if edu.note %}<p class="note">{{ edu.note }}</p>{% endif %}
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if languages %}
+      <section class="section languages">
+        <h2>Languages</h2>
+        <ul class="inline-list">
+          {% for language in languages %}
+          <li>{{ language.name }}{% if language.level %} <span class="muted">({{ language.level }})</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </aside>
+  </div>
 </main>
 </body>
 </html>
