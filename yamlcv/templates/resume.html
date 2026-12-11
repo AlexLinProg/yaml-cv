@@ -39,7 +39,7 @@
         <article class="item">
           <div class="item-head">
             <h3>{{ job.role }} <span class="at">at {{ job.company }}</span></h3>
-            <span class="dates">{{ job.start }}{% if job.end %} - {{ job.end }}{% endif %}{% if job.location %}, {{ job.location }}{% endif %}</span>
+            <span class="dates">{{ job.start | date }}{% if job.end %} - {{ job.end | date }}{% endif %}{% if job.location %}, {{ job.location }}{% endif %}</span>
           </div>
           {% if job.highlights %}
           <ul>
@@ -84,7 +84,7 @@
         <article class="item">
           <div class="item-head">
             <h3>{{ edu.degree or edu.school }}{% if edu.degree %} <span class="at">{{ edu.school }}</span>{% endif %}</h3>
-            <span class="dates">{{ edu.start }}{% if edu.end %} - {{ edu.end }}{% endif %}</span>
+            <span class="dates">{{ edu.start | date }}{% if edu.end %} - {{ edu.end | date }}{% endif %}</span>
           </div>
           {% if edu.note %}<p class="note">{{ edu.note }}</p>{% endif %}
         </article>
