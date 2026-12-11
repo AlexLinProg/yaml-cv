@@ -1,0 +1,53 @@
+/* minimal: black and white, lots of air, prints well on any printer */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #111;
+  font: 15px/1.6 Georgia, "Times New Roman", serif;
+}
+
+a { color: inherit; }
+
+.resume { max-width: 720px; margin: 0 auto; padding: 56px 24px; }
+
+.header { margin-bottom: 28px; }
+.name { margin: 0; font-size: 30px; font-weight: normal; }
+.title { margin: 2px 0 10px; font-style: italic; }
+.contacts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 14px; color: #555; }
+
+.section { margin-top: 26px; }
+.section h2 { margin: 0 0 10px; font-size: 13px; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #555; }
+
+.item { margin-bottom: 14px; }
+.item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.item h3 { margin: 0; font-size: 16px; font-weight: bold; }
+.item .at { font-weight: normal; font-style: italic; }
+.dates { font-size: 13px; color: #555; white-space: nowrap; }
+.item ul { margin: 4px 0 0; padding-left: 18px; }
+.note { margin: 2px 0 0; }
+.muted { color: #555; }
+
+.skill-list { margin: 0; }
+.skill-list dt { display: inline; font-weight: bold; }
+.skill-list dt::after { content: ": "; }
+.skill-list dd { display: inline; margin: 0; }
+.skill-list dd::after { content: ""; display: block; }
+
+.inline-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 20px; }
+
+@media (max-width: 600px) {
+  .resume { padding: 28px 18px; }
+  .item-head { flex-direction: column; gap: 0; }
+}
+
+@page { size: A4; margin: 16mm 18mm; }
+
+@media print {
+  body { font-size: 11pt; }
+  .resume { max-width: none; padding: 0; }
+  a { text-decoration: none; }
+  .item { break-inside: avoid; }
+  .section h2 { break-after: avoid; }
+}
