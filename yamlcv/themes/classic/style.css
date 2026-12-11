@@ -26,7 +26,8 @@ a:hover { text-decoration: underline; }
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
-.header { border-bottom: 2px solid var(--accent); padding-bottom: 16px; margin-bottom: 8px; }
+.header { overflow: hidden; border-bottom: 2px solid var(--accent); padding-bottom: 16px; margin-bottom: 8px; }
+.photo { float: right; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin-left: 20px; }
 .name { margin: 0; font: 600 34px/1.2 Georgia, "Times New Roman", serif; }
 .title { margin: 4px 0 8px; color: var(--muted); font-size: 18px; }
 

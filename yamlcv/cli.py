@@ -10,7 +10,9 @@ from .render import DEFAULT_THEME, list_themes, render_html
 def cmd_build(args):
     data = load_resume(args.file)
     out = Path(args.output) if args.output else Path(args.file).with_suffix(".html")
-    out.write_text(render_html(data, theme=args.theme or data.get("theme") or DEFAULT_THEME), encoding="utf-8")
+    theme = args.theme or data.get("theme") or DEFAULT_THEME
+    html = render_html(data, theme=theme, base_dir=Path(args.file).parent)
+    out.write_text(html, encoding="utf-8")
     print(f"saved {out}")
     return 0
 

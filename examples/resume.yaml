@@ -4,6 +4,7 @@ title: Backend Developer
 location: Berlin, Germany
 email: jane.doe@example.com
 website: https://example.com
+# photo: photo.jpg   # path is relative to this file, optional
 links:
   - label: GitHub
     url: https://github.com/janedoe

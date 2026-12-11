@@ -1,3 +1,5 @@
+import base64
+import mimetypes
 import re
 from pathlib import Path
 
@@ -25,6 +27,20 @@ def format_date(value):
     return text
 
 
+def photo_data_uri(photo, base_dir):
+    """read the photo file and return it as data: uri, so html stays one file"""
+    if not photo:
+        return None
+    if str(photo).startswith(("http://", "https://", "data:")):
+        return photo
+    path = Path(base_dir) / photo
+    if not path.exists():
+        raise ResumeError(f"photo not found: {path}")
+    mime = mimetypes.guess_type(path.name)[0] or "image/jpeg"
+    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"data:{mime};base64,{encoded}"
+
+
 def list_themes():
     return sorted(p.name for p in THEMES_DIR.iterdir() if (p / "style.css").exists())
 
@@ -36,7 +52,7 @@ def load_css(theme=DEFAULT_THEME):
     return css.read_text(encoding="utf-8")
 
 
-def render_html(data, theme=DEFAULT_THEME):
+def render_html(data, theme=DEFAULT_THEME, base_dir="."):
     env = Environment(
         loader=PackageLoader("yamlcv", "templates"),
         autoescape=select_autoescape(["html"]),
@@ -45,4 +61,5 @@ def render_html(data, theme=DEFAULT_THEME):
     )
     env.filters["date"] = format_date
     template = env.get_template("resume.html")
-    return template.render(**data, css=load_css(theme), theme=theme)
+    context = dict(data, photo=photo_data_uri(data.get("photo"), base_dir))
+    return template.render(**context, css=load_css(theme), theme=theme)
