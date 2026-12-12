@@ -3,7 +3,7 @@ import mimetypes
 import re
 from pathlib import Path
 
-from jinja2 import Environment, PackageLoader, select_autoescape
+from jinja2 import ChoiceLoader, Environment, FileSystemLoader, PackageLoader, select_autoescape
 
 from .loader import ResumeError
 
@@ -45,16 +45,21 @@ def list_themes():
     return sorted(p.name for p in THEMES_DIR.iterdir() if (p / "style.css").exists())
 
 
-def load_css(theme=DEFAULT_THEME):
-    css = THEMES_DIR / theme / "style.css"
-    if not css.exists():
-        raise ResumeError(f"unknown theme '{theme}', try one of: {', '.join(list_themes())}")
-    return css.read_text(encoding="utf-8")
+def find_theme(theme=DEFAULT_THEME):
+    """theme is a built-in name or a path to a folder with style.css"""
+    path = Path(theme)
+    if (len(path.parts) > 1 or theme.startswith(".")) and (path / "style.css").exists():
+        return path
+    if (THEMES_DIR / theme / "style.css").exists():
+        return THEMES_DIR / theme
+    raise ResumeError(f"unknown theme '{theme}', try one of: {', '.join(list_themes())} or a folder with style.css")
 
 
 def render_html(data, theme=DEFAULT_THEME, base_dir="."):
+    theme_dir = find_theme(theme)
+    # a theme can bring its own resume.html, otherwise the default one is used
     env = Environment(
-        loader=PackageLoader("yamlcv", "templates"),
+        loader=ChoiceLoader([FileSystemLoader(theme_dir), PackageLoader("yamlcv", "templates")]),
         autoescape=select_autoescape(["html"]),
         trim_blocks=True,
         lstrip_blocks=True,
@@ -62,4 +67,5 @@ def render_html(data, theme=DEFAULT_THEME, base_dir="."):
     env.filters["date"] = format_date
     template = env.get_template("resume.html")
     context = dict(data, photo=photo_data_uri(data.get("photo"), base_dir))
-    return template.render(**context, css=load_css(theme), theme=theme)
+    css = (theme_dir / "style.css").read_text(encoding="utf-8")
+    return template.render(**context, css=css, theme=theme_dir.name)
