@@ -4,6 +4,7 @@ from pathlib import Path
 
 from . import __version__
 from .loader import ResumeError, load_resume
+from .pdf import html_to_pdf
 from .render import DEFAULT_THEME, list_themes, render_html
 
 
@@ -14,6 +15,9 @@ def cmd_build(args):
     html = render_html(data, theme=theme, base_dir=Path(args.file).parent)
     out.write_text(html, encoding="utf-8")
     print(f"saved {out}")
+    if args.pdf:
+        pdf = html_to_pdf(out, out.with_suffix(".pdf"))
+        print(f"saved {pdf}")
     return 0
 
 
@@ -47,6 +51,7 @@ def main(argv=None):
     build.add_argument("file", help="path to resume.yaml")
     build.add_argument("-o", "--output", help="where to save HTML (default: next to the YAML)")
     build.add_argument("-t", "--theme", help="theme name (see 'yamlcv themes')")
+    build.add_argument("--pdf", action="store_true", help="also save PDF (needs Chrome or Chromium)")
     build.set_defaults(func=cmd_build)
 
     themes = sub.add_parser("themes", help="list built-in themes")
