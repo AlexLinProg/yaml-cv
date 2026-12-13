@@ -1,0 +1,43 @@
+# Your resume. Fill it in and run: yamlcv build resume.yaml
+# Only "name" is required, empty sections are skipped.
+name: Your Name
+title: What you do
+location: City, Country
+email: you@example.com
+# website: https://example.com
+# photo: photo.jpg
+# theme: classic   # classic, modern, minimal or a folder with style.css
+
+links:
+  - label: GitHub
+    url: https://github.com/your-name
+
+summary: >
+  Two or three lines about you and what kind of work you are looking for.
+
+experience:
+  - role: Your Role
+    company: Company
+    start: 2024-01
+    end: present
+    highlights:
+      - What you did and what changed because of it
+
+education:
+  - school: University
+    degree: Your degree
+    start: 2019
+    end: 2023
+
+skills:
+  - group: Main
+    items: [Skill one, Skill two]
+
+projects:
+  - name: some-project
+    url: https://github.com/your-name/some-project
+    description: One line about it.
+
+languages:
+  - name: English
+    level: B2

@@ -17,6 +17,16 @@ def cmd_build(args):
     return 0
 
 
+def cmd_init(args):
+    out = Path(args.file)
+    if out.exists() and not args.force:
+        raise ResumeError(f"{out} already exists, use --force to overwrite")
+    starter = Path(__file__).parent / "starter.yaml"
+    out.write_text(starter.read_text(encoding="utf-8"), encoding="utf-8")
+    print(f"created {out}, now edit it and run: yamlcv build {out}")
+    return 0
+
+
 def cmd_themes(args):
     for name in list_themes():
         print(name)
@@ -27,6 +37,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="yamlcv", description="Build a resume from a YAML file")
     parser.add_argument("--version", action="version", version=f"yamlcv {__version__}")
     sub = parser.add_subparsers(dest="command")
+
+    init = sub.add_parser("init", help="create a starter resume.yaml")
+    init.add_argument("file", nargs="?", default="resume.yaml")
+    init.add_argument("-f", "--force", action="store_true", help="overwrite if the file exists")
+    init.set_defaults(func=cmd_init)
 
     build = sub.add_parser("build", help="build HTML from a YAML file")
     build.add_argument("file", help="path to resume.yaml")
