@@ -48,6 +48,8 @@ def html_to_pdf(html_path, pdf_path, browser=None):
         )
     html_path = Path(html_path).resolve()
     pdf_path = Path(pdf_path).resolve()
+    # old pdf from the last run would hide a failed export
+    pdf_path.unlink(missing_ok=True)
     cmd = [
         browser,
         "--headless",
