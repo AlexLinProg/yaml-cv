@@ -66,6 +66,10 @@ def render_html(data, theme=DEFAULT_THEME, base_dir="."):
     )
     env.filters["date"] = format_date
     template = env.get_template("resume.html")
-    context = dict(data, photo=photo_data_uri(data.get("photo"), base_dir))
-    css = (theme_dir / "style.css").read_text(encoding="utf-8")
-    return template.render(**context, css=css, theme=theme_dir.name)
+    context = dict(
+        data,
+        photo=photo_data_uri(data.get("photo"), base_dir),
+        css=(theme_dir / "style.css").read_text(encoding="utf-8"),
+        theme=theme_dir.name,
+    )
+    return template.render(**context)
