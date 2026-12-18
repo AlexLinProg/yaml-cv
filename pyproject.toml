@@ -13,6 +13,9 @@ dependencies = [
     "Jinja2>=3.0",
 ]
 
+[project.optional-dependencies]
+dev = ["pytest"]
+
 [project.scripts]
 yamlcv = "yamlcv.cli:main"
 
